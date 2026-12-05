@@ -69,7 +69,7 @@ Why the proxy: SQL Server calls external endpoints **over HTTPS only**, and Olla
 
 - Windows 10/11
 - SQL Server 2025 (Developer Edition is free) installed on Windows, sysadmin rights, SQL Server Agent (for the optional job)
-- SSMS (the folder is also an SSMS solution: open `SQL Server RagDemo.slnx`)
+- SSMS (or any tool that runs T-SQL scripts with `GO` batches)
 - [Ollama](https://ollama.com/download) and [Caddy](https://caddyserver.com/download)
 - About 3.5 GB of disk for the two models. A GPU helps but is not required; on CPU the answers are slower.
 
