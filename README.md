@@ -84,7 +84,7 @@ It starts Caddy with the `Caddyfile` from this folder and checks SQL Server's pa
 | Script | What it does |
 |---|---|
 | `01_setup.sql` | allows outbound REST calls, creates database `RagDemo` and the embedding model `RagEmbeddings` |
-| `02_data.sql` | table `dbo.StoreFaq` with 17 FAQ fragments, embeddings in one `UPDATE`, a retrieval-only example |
+| `02_data.sql` | table `dbo.StoreFaq` with 17 FAQ fragments, their embeddings in `dbo.StoreFaqEmbedding` (one `INSERT ... SELECT`), a retrieval-only example |
 | `03_rag.sql` | the procedure `dbo.usp_AskStore` and example questions, with and without RAG |
 
 ## Usage
@@ -113,6 +113,10 @@ Parameters: `@UseRag` (default 1), `@Top` (default 3), `@MaxDistance` (default 0
 - This is a learning demo, not a production design.
 - `llama3.2` (3B) is small: the answers are correct but its Polish grammar is not always perfect.
   A larger model can be passed in `@Model` if your hardware allows it.
+- Embeddings are stored in their own table and written with `INSERT ... SELECT` rather than an `UPDATE` of the FAQ table:
+  a vector adds ~4 KB to a row (here 17 fragments take 8 KB of text and 136 KB of vectors), so on a large table
+  an `UPDATE` means page splits and much more log. A separate table also keeps the FAQ table narrow and lets you
+  rebuild all embeddings (`TRUNCATE` + `INSERT`, e.g. for a new model) without touching the business data.
 - Embeddings are computed once in `02_data.sql`. Keeping them up to date when data changes is a topic of its own.
 
 ## License

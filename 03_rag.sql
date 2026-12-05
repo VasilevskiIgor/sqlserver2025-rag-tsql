@@ -24,11 +24,12 @@ BEGIN
         /* 1. RETRIEVAL: find the fragments closest in meaning to the question */
         DECLARE @q vector(1024) = AI_GENERATE_EMBEDDINGS(@Question USE MODEL RagEmbeddings);
 
-        SELECT TOP (@Top) FaqId, Section, Content,
-               CAST(VECTOR_DISTANCE('cosine', @q, Embedding) AS decimal(5,3)) AS Distance
+        SELECT TOP (@Top) f.FaqId, f.Section, f.Content,
+               CAST(VECTOR_DISTANCE('cosine', @q, e.Embedding) AS decimal(5,3)) AS Distance
         INTO #found
-        FROM dbo.StoreFaq
-        WHERE VECTOR_DISTANCE('cosine', @q, Embedding) <= @MaxDistance
+        FROM dbo.StoreFaqEmbedding AS e
+        JOIN dbo.StoreFaq AS f ON f.FaqId = e.FaqId
+        WHERE VECTOR_DISTANCE('cosine', @q, e.Embedding) <= @MaxDistance
         ORDER BY Distance;
 
         SELECT * FROM #found ORDER BY Distance;            -- result 1: what the database found
