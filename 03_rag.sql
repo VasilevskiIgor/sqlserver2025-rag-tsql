@@ -9,11 +9,11 @@ USE RagDemo;
 GO
 
 CREATE OR ALTER PROCEDURE dbo.usp_AskStore
-    @Question nvarchar(1000),
-    @UseRag   bit          = 1,
-    @Top         int          = 3,
-    @MaxDistance float        = 0.5,      -- fragments farther than this are not relevant (cosine distance: 0 = same meaning)
-    @Model       varchar(100) = 'llama3.2'
+    @Question       nvarchar(1000),
+    @UseRag         bit          = 1,
+    @Top            int          = 3,
+    @MaxDistance    float        = 0.5,      -- fragments farther than this are not relevant (cosine distance: 0 = same meaning)
+    @Model          varchar(100) = 'llama3.2'
 AS
 BEGIN
     SET NOCOUNT ON;
