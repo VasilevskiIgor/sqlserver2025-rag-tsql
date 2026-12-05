@@ -1,0 +1,10 @@
+# SSMS / Visual Studio local settings
+.vs/
+*.user
+*.suo
+
+# SSMS scratch query windows
+SQLQuery*.sql
+
+# Logs
+*.log

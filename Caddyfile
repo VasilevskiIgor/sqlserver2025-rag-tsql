@@ -1,0 +1,7 @@
+# HTTPS reverse proxy in front of Ollama.
+# SQL Server 2025 calls external endpoints over HTTPS only; Ollama serves plain HTTP on 11434.
+localhost:11435 {
+	reverse_proxy localhost:11434 {
+		header_up Host localhost:11434
+	}
+}
