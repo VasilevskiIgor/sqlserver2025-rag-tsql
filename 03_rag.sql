@@ -3,6 +3,7 @@
      1. Retrieval:  question → embedding → TOP 3 closest FAQ fragments (VECTOR_DISTANCE)
      2. Generation: question + fragments → local LLM (Ollama /api/chat) → answer with the source section
    @UseRag = 0 sends the question to the model alone, for comparison.
+   This script only creates the procedure; example calls are in 04_demo.sql.
 */
 USE RagDemo;
 GO
@@ -87,17 +88,3 @@ BEGIN
            JSON_VALUE(@response, '$.result.message.content') AS Answer;
 END;
 GO
-
-/* Demo: the same question without and with RAG */
-
--- Without RAG the model does not know this store: it answers with something plausible (often wrong)
-EXEC dbo.usp_AskStore N'Ile mam dni na zwrot towaru?', @UseRag = 0;
-
--- With RAG: the answer comes from the FAQ table
-EXEC dbo.usp_AskStore N'Ile mam dni na zwrot towaru?';
-
--- More questions
-EXEC dbo.usp_AskStore N'Od jakiej kwoty mam darmową dostawę?';
-EXEC dbo.usp_AskStore N'Czy mogę oddać krem, który już otworzyłam?';
-EXEC dbo.usp_AskStore N'How long do I have to return an item?';   -- English question, Polish data
-EXEC dbo.usp_AskStore N'Czy sprzedajecie rowery?';                  -- not in the FAQ: the model should say so

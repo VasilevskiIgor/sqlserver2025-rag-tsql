@@ -1,6 +1,6 @@
 # RAG in T-SQL on SQL Server 2025
 
-A minimal retrieval-augmented generation (RAG) demo: one table, one stored procedure, three scripts.
+A minimal retrieval-augmented generation (RAG) demo: one table, one stored procedure, four short scripts.
 No Python, no separate vector database. The models run locally in Ollama, so no data leaves your machine.
 
 ## The idea
@@ -85,7 +85,8 @@ It starts Caddy with the `Caddyfile` from this folder and checks SQL Server's pa
 |---|---|
 | `01_setup.sql` | allows outbound REST calls, creates database `RagDemo` and the embedding model `RagEmbeddings` |
 | `02_data.sql` | table `dbo.StoreFaq` with 17 FAQ fragments, their embeddings in `dbo.StoreFaqEmbedding` (one `INSERT ... SELECT`), a retrieval-only example |
-| `03_rag.sql` | the procedure `dbo.usp_AskStore` and example questions, with and without RAG |
+| `03_rag.sql` | creates the procedure `dbo.usp_AskStore` (retrieval + generation) |
+| `04_demo.sql` | example questions, with and without RAG |
 
 ## Usage
 
