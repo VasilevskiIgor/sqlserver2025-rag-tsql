@@ -1,6 +1,6 @@
 # RAG in T-SQL on SQL Server 2025
 
-A minimal retrieval-augmented generation (RAG) demo: one table, one stored procedure, four short scripts.
+A minimal retrieval-augmented generation (RAG) demo: two tables, one stored procedure, four short scripts.
 No Python, no separate vector database. The models run locally in Ollama, so no data leaves your machine.
 
 ## The idea
